@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Christine's Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #231f20;
+    --chalk: #f2efe9;
+    --muted: #b8b0ab;
+    --rule: #3c3638;
+    --accent: #d8c9a8;
+    --serif: 'Libre Caslon Text', 'Adobe Caslon Pro', 'Times New Roman', serif;
+    --script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--serif); background: var(--ink); color: var(--chalk); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  /* ---------- Navigation (same bar as the other pages) ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--ink);
+    height: 76px;
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(28px, 8.6vw, 124px);
+    padding: 0 24px;
+  }
+  nav a { color: #fff; text-decoration: none; font-size: clamp(14px, 1.65vw, 26px); letter-spacing: 0.01em; }
+  nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+  nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
+
+  /* ---------- Title ---------- */
+  main { max-width: 1400px; margin: 0 auto; padding: 6vw 4vw 8vw; }
+  h1 {
+    font-family: var(--script); font-weight: 400;
+    font-size: clamp(90px, 12vw, 220px);
+    line-height: 1;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 5vw;
+  }
+
+  /* ---------- Links: each script heading is the link ---------- */
+  .links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3vw;
+  }
+  .link-slot {
+    border-top: 1px solid var(--rule);
+    padding-top: 2vw;
+    min-height: 14vw;
+    text-align: center;
+  }
+  .link-slot h2 {
+    font-family: var(--script); font-weight: 400;
+    font-size: clamp(40px, 4.4vw, 72px);
+    line-height: 1.1;
+    margin-bottom: 1vw;
+  }
+  .link-slot h2 a { text-decoration: none; }
+  .link-slot h2 a:hover, .link-slot h2 a:focus-visible { text-decoration: underline; text-underline-offset: 0.15em; }
+
+  @media (max-width: 900px) {
+    nav { height: auto; flex-wrap: wrap; padding: 14px 12px; gap: 6px 22px; }
+    .links { grid-template-columns: minmax(0, 1fr); gap: 8vw; }
+    .link-slot { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About Me</a>
+  <a href="writing.html">Writing</a>
+  <a href="broadcast.html">Broadcast</a>
+  <a href="design.html">Design</a>
+  <a href="contact.html" aria-current="page">Contact</a>
+</nav>
+
+<main>
+  <h1>Contact Me</h1>
+
+  <div class="links">
+        <div class="link-slot">
+      <h2><a href="https://www.linkedin.com/in/christine-park-1748b6376" target="_blank" rel="noopener" id="linkedin">LinkedIn</a></h2>
+    </div>
+    <div class="link-slot">
+      <h2><a href="https://mail.google.com/mail/?view=cm&fs=1&to=christine.park@pepperdine.edu" target="_blank" rel="noopener" id="gmail">Gmail</a></h2>
+    </div>
+    <div class="link-slot">
+      <h2><a href="https://www.instagram.com/christineparkjournalism" target="_blank" rel="noopener" id="instagram">Instagram</a></h2>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>
