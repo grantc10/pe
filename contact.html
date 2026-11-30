@@ -66,6 +66,21 @@
   .link-slot h2 a { text-decoration: none; }
   .link-slot h2 a:hover, .link-slot h2 a:focus-visible { text-decoration: underline; text-underline-offset: 0.15em; }
 
+  /* ---------- Resume ---------- */
+  .resume { margin-top: 8vw; text-align: center; }
+  .resume h2 {
+    font-family: var(--script); font-weight: 400;
+    font-size: clamp(60px, 7vw, 120px);
+    line-height: 1.1;
+    margin-bottom: 2vw;
+  }
+  .resume h2 a { text-decoration: none; }
+  .resume h2 a:hover, .resume h2 a:focus-visible { text-decoration: underline; text-underline-offset: 0.15em; }
+  .resume-pages { display: grid; gap: 2vw; justify-items: center; }
+  .resume-pages img { width: 100%; max-width: 900px; height: auto; display: block; box-shadow: 0 8px 22px rgba(0,0,0,0.4); background: #fff; }
+  .resume-fallback { margin-top: 2vw; font-size: 14px; }
+  .resume-fallback a { color: var(--accent); }
+
   @media (max-width: 900px) {
     nav { height: auto; flex-wrap: wrap; padding: 14px 12px; gap: 6px 22px; }
     .links { grid-template-columns: minmax(0, 1fr); gap: 8vw; }
@@ -98,6 +113,14 @@
       <h2><a href="https://www.instagram.com/christineparkjournalism" target="_blank" rel="noopener" id="instagram">Instagram</a></h2>
     </div>
   </div>
+  <section class="resume" id="resume">
+    <h2><a href="Christine_Park_Journalism_Resume.pdf" target="_blank" rel="noopener">Resume</a></h2>
+    <div class="resume-pages">
+      <img src="resume-1.jpg" alt="Christine Park journalism resume, page 1">
+      <img src="resume-2.jpg" alt="Christine Park journalism resume, page 2">
+    </div>
+    <p class="resume-fallback"><a href="Christine_Park_Journalism_Resume.pdf" target="_blank" rel="noopener">Open the resume as a PDF</a></p>
+  </section>
 </main>
 
 </body>
