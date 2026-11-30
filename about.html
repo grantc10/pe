@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #231f20;
+    --chalk: #f2efe9;
+    --serif: 'Libre Caslon Text', 'Adobe Caslon Pro', 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body { font-family: var(--serif); background: var(--ink); color: var(--chalk); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  /* ---------- Navigation (same bar as the homepage) ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--ink);
+    height: 76px;
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(28px, 8.6vw, 124px);
+    padding: 0 24px;
+  }
+  nav a {
+    color: #fff; text-decoration: none;
+    font-size: clamp(14px, 1.65vw, 26px);
+    letter-spacing: 0.01em;
+  }
+  nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+  nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
+
+  /* ---------- Masthead: photo with a name cut into a dark band ---------- */
+  /* Photo spans the full width and sits on the bottom edge; the name's band reuses the same image offset. */
+  .masthead {
+    position: relative;
+    height: 57vw; min-height: 260px;
+    background: var(--ink) url('me.jpg') 0 bottom / 100vw auto no-repeat;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 66%; bottom: 0;
+    background: var(--ink);
+  }
+  .masthead h1 {
+    position: absolute; left: 0; right: 0; top: 66%; bottom: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Impact, 'Anton', 'Arial Narrow', sans-serif;
+    font-weight: 400;
+    font-size: 17vw; line-height: 1; letter-spacing: 0.09em;
+    padding-bottom: 4.6vw;
+    white-space: nowrap;
+    color: transparent;
+    background: url('me.jpg') 0 -46.3vw / 100vw auto no-repeat;
+    -webkit-background-clip: text; background-clip: text;
+    z-index: 2;
+  }
+
+  /* ---------- About page: chalk swirl frame with text inside ---------- */
+  main {
+    min-height: calc(100vh - 76px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 6vh 4vw;
+  }
+  .frame {
+    position: relative;
+    width: min(96vw, 1280px);
+    aspect-ratio: 1206 / 900;
+    container-type: inline-size;
+  }
+  .frame img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .frame .text {
+    position: absolute;
+    top: 22%; bottom: 22%; left: 23%; right: 25%;
+    display: flex; flex-direction: column; justify-content: center;
+    text-align: center;
+    font-size: max(12px, 1.5cqw);
+    line-height: 1.25;
+    font-weight: 400;
+  }
+  .frame .text p + p { margin-top: 1.1em; }
+
+  @media (max-width: 760px) {
+    nav { height: auto; flex-wrap: wrap; padding: 14px 12px; gap: 6px 22px; }
+    main { padding: 4vh 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Primary">
+  <a href="index.html">Home</a>
+  <a href="about.html" aria-current="page">About Me</a>
+  <a href="writing.html">Writing</a>
+  <a href="index.html#broadcast">Broadcast</a>
+  <a href="index.html#design">Design</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
+
+<header class="masthead">
+  <h1>CHRISTINE</h1>
+</header>
+
+<main>
+  <div class="frame">
+    <img src="border.png" alt="" aria-hidden="true">
+    <div class="text">
+      <p>Meet Christine Park. She’s pursuing an undergraduate journalism major at Pepperdine University. At her university, she’s knee-deep in her role as Lead Designer for Pepperdine Graphic Media—a university student news organization. A self-proclaimed creative, she loves to explore and take in inspiration from all around her and the evolving media landscape, including guilty pleasures—Pinterest, Substack and social media. As Lead Designer, Christine has overseen various projects within the organization, including print newspapers, magazine editions, social media templates and quite literally anything else they have needed. What drives her as a designer is pushing her skills outside the box, creating diverse visuals and tying into her journalism ethics.</p>
+      <p>Despite her current creative venture, Christine, at her core, is always a journalist. It is what fuels her academia, passions, stories and visuals. Before her role as designer, she started out as a staff writer for Sports and News. With game coverage and athlete/coach profiles, she quickly gained her footing in fundamental journalistic skills and expanded to news and enterprise reporting. She has gained broadcast experience, with filming, interviewing, editing, putting together packages and reporting on the scene. Christine continues to grow as a journalism student, confident in her ability to adapt in whatever scenario she encounters or story she chases. She lives and breathes journalism.</p>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

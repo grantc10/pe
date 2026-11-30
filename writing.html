@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writing | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #231f20;
+    --chalk: #f2efe9;
+    --muted: #b8b0ab;
+    --rule: #3c3638;
+    --accent: #d8c9a8;
+    --serif: 'Libre Caslon Text', 'Adobe Caslon Pro', 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--serif); background: var(--ink); color: var(--chalk); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  /* ---------- Navigation (same bar as the other pages) ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--ink);
+    height: 76px;
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(28px, 8.6vw, 124px);
+    padding: 0 24px;
+  }
+  nav a { color: #fff; text-decoration: none; font-size: clamp(14px, 1.65vw, 26px); letter-spacing: 0.01em; }
+  nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+  nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
+
+  /* ---------- Writing page ---------- */
+  main { padding: 4vw 3vw 6vw; max-width: 1400px; margin: 0 auto; }
+  h1 {
+    font-weight: 400;
+    font-size: clamp(44px, 4.6vw, 72px);
+    line-height: 1.1;
+    margin-bottom: 3.4vw;
+  }
+  h2.section {
+    font-weight: 400;
+    font-size: clamp(26px, 2.4vw, 36px);
+    color: var(--accent);
+    margin: 4vw 0 2.2vw;
+    padding-top: 2vw;
+    border-top: 1px solid var(--rule);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4vw 3.4vw;
+  }
+  .story { min-width: 0; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.2s ease, transform 0.3s ease; }
+  .thumb a:hover img, .thumb a:focus-visible img { opacity: 0.8; transform: scale(1.03); }
+  .thumb a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .hint { font-size: 13px; color: var(--muted); letter-spacing: 0.02em; margin: -1vw 0 2.2vw; }
+  .thumb {
+    width: 100%; aspect-ratio: 4 / 3;
+    background: #332d2e;
+    border: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase;
+    overflow: hidden;
+  }
+  .story h3 { font-weight: 700; font-size: clamp(17px, 1.45vw, 22px); line-height: 1.3; margin-top: 1.1vw; }
+  .meta { font-size: 13px; color: var(--muted); margin-top: 0.7vw; letter-spacing: 0.02em; }
+  .tag { color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; }
+
+  @media (max-width: 900px) {
+    nav { height: auto; flex-wrap: wrap; padding: 14px 12px; gap: 6px 22px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Primary">
+  <a href="index.html">Home</a>
+  <a href="about.html">About Me</a>
+  <a href="writing.html" aria-current="page">Writing</a>
+  <a href="index.html#broadcast">Broadcast</a>
+  <a href="index.html#design">Design</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
+
+<main>
+  <h1>Featured Reporting.</h1>
+  <p class="hint">Click on the photo to read the story.</p>
+
+  <div class="grid">
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/faith-in-secular-democracy-pepperdine-students-grapple-with-morality/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="faith.jpg" alt="Students gather outdoors at night for a worship service"></a></div>
+      <h3>Faith in Secular Democracy: Pepperdine Students Grapple With Morality</h3>
+      <p class="meta"><span class="tag">Featured</span> · March 12, 2026 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/seoul-searching-pepperdine-expands-to-south-korea-this-summer/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="seoul.jpg" alt="Seoul skyline at dusk, with N Seoul Tower on the hill"></a></div>
+      <h3>Seoul-Searching: Pepperdine Expands to South Korea This Summer</h3>
+      <p class="meta"><span class="tag">Featured</span> · March 15, 2026 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/justin-foster-shines-in-his-college-journey/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="justin.jpg" alt="Justin Foster seated in a stadium row, smiling"></a></div>
+      <h3>Justin Foster Shines in His College Journey</h3>
+      <p class="meta"><span class="tag">Featured</span> · November 30, 2025 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/a-world-within-pepperdine/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="world.jpg" alt="Illustrated portrait of a student in front of a stylized Seoul skyline and temple roof"></a></div>
+      <h3>A World Within Pepperdine</h3>
+      <p class="meta"><span class="tag">Featured</span> · April 16, 2026 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/intramural-basketball-unlocks-season/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="intramural.jpg" alt="Players contest a jump ball during an intramural basketball game"></a></div>
+      <h3>Intramural Basketball Unlocks Season</h3>
+      <p class="meta"><span class="tag">Featured</span> · April 2, 2025 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/london-program-reroutes-from-turkey-to-scotland-after-iran-war/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="london.jpg" alt="Three students sit on the steps of an ancient stone building in Turkey"></a></div>
+      <h3>London Program Reroutes From Turkey to Scotland After Iran War</h3>
+      <p class="meta"><span class="tag">Featured</span> · April 2, 2026 · Christine Park</p>
+    </article>
+  </div>
+
+  <h2 class="section">All Stories</h2>
+  <p class="hint">Click on the photo to read the story.</p>
+  <div class="grid">
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/los-angeles-city-mayoral-race/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="mayoral.jpg" alt="Graphic Election Night 2026 logo: a ballot dropping into a ballot box"></a></div>
+      <h3>Los Angeles City Mayoral Race</h3>
+      <p class="meta">November 3, 2026 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/begin-ning-at-pepperdine/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="beginning.jpg" alt="Two men with their arms crossed in front of surfboards, smiling"></a></div>
+      <h3>Begin-ning at Pepperdine</h3>
+      <p class="meta">April 19, 2026 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/global-learning-week-shifts-students-lens/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="global.jpg" alt="A world map covered in sticky notes"></a></div>
+      <h3>Global Learning Week Shifts Students' Lens</h3>
+      <p class="meta">February 5, 2026 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/student-government-association-votes-on-six-resolutions/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="sga.jpg" alt="Students at a conference table during a presentation on a projected resolution"></a></div>
+      <h3>Student Government Association Votes on Six Resolutions</h3>
+      <p class="meta">December 4, 2025 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/graziadio-alumna-unlocks-key-to-social-media-success/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="flip.jpg" alt="The book Flip Your Script by Kristi Piehl"></a></div>
+      <h3>Graziadio Alumna Unlocks Key to Social Media Success</h3>
+      <p class="meta">November 6, 2025 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/doing-presidency-the-niccie-jamitkowski-way/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="presidency.jpg" alt="Five women in matching shirts sit together on a couch"></a></div>
+      <h3>Doing Presidency the Niccie Jamitkowski Way</h3>
+      <p class="meta">October 16, 2025 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/pepperdine-hosts-2025-founders-day/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="founders.jpg" alt="A speaker in academic regalia at a podium during Founder's Day"></a></div>
+      <h3>Pepperdine Hosts 2025 Founder's Day</h3>
+      <p class="meta">September 26, 2025 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/mountain-at-mullin-park-enters-final-year-of-construction/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="mullin.jpg" alt="Construction of the Mountain at Mullin Park building, with a large American flag hung on the scaffolding"></a></div>
+      <h3>Mountain at Mullin Park Enters Final Year of Construction</h3>
+      <p class="meta">August 14, 2025 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/photo-gallery-womens-beach-volleyball-celebrates-senior-day-with-a-duo-win/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="bvb-seniorday.jpg" alt="Women's beach volleyball players contest a block at the net"></a></div>
+      <h3>Photo Gallery: Women's Beach Volleyball Celebrates Senior Day With a Duo Win</h3>
+      <p class="meta">April 25, 2025 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/mens-volleyball-upsets-no-3-trojans/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="mvb-trojans.jpg" alt="Men's volleyball players celebrate from the bench as a teammate walks across the court"></a></div>
+      <h3>Men's Volleyball Upsets No. 3 Trojans</h3>
+      <p class="meta">April 17, 2025 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/mens-volleyball-wipes-out-the-menlo-oaks/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="mvb-menlo.jpg" alt="A men's volleyball player sets up to serve in an empty arena"></a></div>
+      <h3>Men's Volleyball Wipes Out the Menlo Oaks</h3>
+      <p class="meta">March 26, 2025 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/pepperdine-beach-volleyball-attack-the-elements/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="bvb-attack.jpg" alt="Pepperdine beach volleyball head coach gestures during a huddle"></a></div>
+      <h3>Pepperdine Beach Volleyball: Attack the Elements</h3>
+      <p class="meta">February 19, 2025 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/photo-gallery-womens-tennis-debut-at-2025-ita-national-team-indoor-championships/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="wtennis.jpg" alt="Pepperdine tennis player raises a finger in celebration on the indoor court"></a></div>
+      <h3>Photo Gallery: Women's Tennis Debut at 2025 ITA National Team Indoor Championships</h3>
+      <p class="meta">February 15, 2025 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/pepperdine-athletes-share-a-day-in-the-life/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="athletes.jpg" alt="Women's basketball player dribbles past a defender during a game"></a></div>
+      <h3>Pepperdine Athletes Share a Day in the Life</h3>
+      <p class="meta">January 29, 2025 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/mens-volleyball-overpowers-the-emmanuel-lions/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="mvb-emmanuel.jpg" alt="Pepperdine men's volleyball player celebrating"></a></div>
+      <h3>Men's Volleyball Overpowers the Emmanuel Lions</h3>
+      <p class="meta">January 23, 2025 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/different-visions-same-purpose-reflected-across-pepperdine-athletics/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="different-visions.jpg" alt="Waves basketball coach and players in a timeout huddle"></a></div>
+      <h3>Different Visions, Same Purpose Reflected Across Pepperdine Athletics</h3>
+      <p class="meta">November 13, 2024 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/womens-swim-and-dive-collects-a-win-over-the-westmont-warriors/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="wswim.jpg" alt="Women's swimmers diving off the blocks"></a></div>
+      <h3>Women's Swim and Dive Collects a Win Over the Westmont Warriors</h3>
+      <p class="meta">November 10, 2024 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/womens-soccer-demolishes-fresno-state-bulldogs-5-0/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="wsoccer-fresno.jpg" alt="Pepperdine women's soccer players celebrating a goal"></a></div>
+      <h3>Women's Soccer Demolishes Fresno State Bulldogs 5-0</h3>
+      <p class="meta">September 28, 2024 · Christine Park</p>
+    </article>
+    <article class="story">
+      <div class="thumb"><a href="https://pepperdine-graphic.com/womens-soccer-takes-down-3-ucla-for-tim-wards-300th-career-win/" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="wsoccer-ucla.jpg" alt="Waves women's soccer players celebrating as a UCLA player walks off"></a></div>
+      <h3>Women's Soccer Takes Down #3 UCLA for Tim Ward's 300th Career Win</h3>
+      <p class="meta">September 10, 2024 · Christine Park</p>
+    </article>
+  </div>
+</main>
+
+</body>
+</html>
