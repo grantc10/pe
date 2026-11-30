@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design | Christine's Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #231f20;
+    --chalk: #f2efe9;
+    --muted: #b8b0ab;
+    --rule: #3c3638;
+    --accent: #d8c9a8;
+    --serif: 'Libre Caslon Text', 'Adobe Caslon Pro', 'Times New Roman', serif;
+    --script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--serif); background: var(--ink); color: var(--chalk); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  /* ---------- Navigation (same bar as the other pages) ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--ink);
+    height: 76px;
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(28px, 8.6vw, 124px);
+    padding: 0 24px;
+  }
+  nav a { color: #fff; text-decoration: none; font-size: clamp(14px, 1.65vw, 26px); letter-spacing: 0.01em; }
+  nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+  nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
+
+  /* ---------- Hero banner ---------- */
+  .hero { position: relative; }
+  .hero img {
+    width: 100%; height: 58vh; min-height: 280px;
+    object-fit: cover; object-position: center 45%;
+    display: block;
+  }
+  .hero h1 {
+    position: absolute; right: 4vw; bottom: -4.6vw;
+    font-family: var(--script); font-weight: 400;
+    font-size: clamp(56px, 7.4vw, 130px);
+    line-height: 1;
+    color: #fff;
+  }
+
+  /* ---------- Sections ---------- */
+  main { padding: 9vw 4vw 6vw; max-width: 1400px; margin: 0 auto; }
+  section + section { margin-top: 5vw; }
+  h2 {
+    font-weight: 400;
+    font-size: clamp(30px, 2.9vw, 46px);
+    line-height: 1.15;
+    margin-bottom: 1.6vw;
+  }
+  .intro {
+    font-size: clamp(14px, 1.05vw, 17px);
+    line-height: 1.5;
+    max-width: 34em;
+    color: var(--chalk);
+    margin-bottom: 2.4vw;
+  }
+  .intro + .intro { margin-top: 1.2vw; }
+
+  .row { display: grid; gap: 2.2vw; }
+  .row.print { grid-template-columns: repeat(3, minmax(0, 22%)); justify-content: center; gap: 3vw; }
+
+  .cover {
+    width: 100%;
+    background: linear-gradient(to right, #f5f5f5 0%, #c9c9c9 55%, #2a2526 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: #3a3436; font-size: 13px; letter-spacing: 0.02em;
+  }
+  .print .cover { aspect-ratio: 0.77; }
+  .magazine .cover { aspect-ratio: 1.24; }
+
+  .mini { position: relative; aspect-ratio: 0.77; background: #fff; box-shadow: 0 8px 22px rgba(0,0,0,0.4); overflow: hidden; }
+  .mini-open { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: zoom-in; }
+  .mini-open img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: opacity 0.2s ease; }
+  .mini-open:hover img, .mini-open:focus-visible img { opacity: 0.9; }
+  .mini-open:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .mini-btn {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(0,0,0,0.55); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+    font-size: 20px; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mini-btn:hover, .mini-btn:focus-visible { background: rgba(0,0,0,0.8); outline: none; }
+  .mini-btn:disabled { opacity: 0.3; cursor: default; }
+  .mini-btn.prev { left: 6px; }
+  .mini-btn.next { right: 6px; }
+  .mini-count {
+    position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 2;
+    background: rgba(0,0,0,0.6); color: #fff; font-size: 12px; letter-spacing: 0.04em;
+    padding: 3px 9px; border-radius: 10px; pointer-events: none;
+  }
+
+  /* Full-page view */
+  .mag-grid { width: 92%; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 3vw; align-items: start; }
+  .mag-row { width: 100%; margin: 0; }
+  .mini.mag.single { aspect-ratio: 1.51; }
+  .pair { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .mini.mag .pair img { width: 50%; height: 100%; object-fit: contain; object-position: center; display: block; }
+  .lightbox img[hidden] { display: none; }
+  .lightbox.pairmode img { max-width: 47vw; }
+  .mini.mag { aspect-ratio: 1.51; background: #141213; }
+  .mini.mag .mini-open img { object-fit: contain; object-position: center; }
+  .lightbox {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(0,0,0,0.92);
+    display: flex; align-items: center; justify-content: center;
+    padding: 3vw;
+  }
+  .lightbox[hidden] { display: none; }
+  .lightbox img { max-width: 100%; max-height: 92vh; object-fit: contain; display: block; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+  .lb-close {
+    position: absolute; top: 14px; right: 18px;
+    background: none; border: 0; color: #fff; font-size: 40px; line-height: 1; cursor: pointer;
+  }
+  .lb-close:focus-visible { outline: 2px solid var(--accent); }
+  .caption a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+  .caption a:hover, .caption a:focus-visible { border-bottom-color: currentColor; }
+  .caption {
+    margin-top: 0.8vw;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    nav { height: auto; flex-wrap: wrap; padding: 14px 12px; gap: 6px 22px; }
+    .hero img { height: 46vh; }
+    .hero h1 { bottom: -9vw; }
+    .row.print { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mag-grid { width: 94%; grid-template-columns: minmax(0,1fr); gap: 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Primary">
+  <a href="index.html">Home</a>
+  <a href="about.html">About Me</a>
+  <a href="writing.html">Writing</a>
+  <a href="broadcast.html">Broadcast</a>
+  <a href="design.html" aria-current="page">Design</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<header class="hero">
+  <img src="swan.jpg" alt="A white swan swimming on rippling blue water">
+  <h1>My designs.</h1>
+</header>
+
+<main>
+  <section>
+    <h2>Print Editions.</h2>
+    <p class="intro">As Lead Designer for Pepperdine Graphic Media, I hold creative direction into the front covers and pages I design.</p>
+    <p class="intro">Here are some examples of my design work.</p>
+    <div class="row print">
+      <div>
+        <div class="mini" id="mini">
+          <button class="mini-btn prev" id="miniPrev" aria-label="Previous page">&#8249;</button>
+          <button class="mini-open" id="miniOpen" aria-label="View full page">
+            <img id="miniImg" src="oct-1.jpg" alt="October 9, 2026 issue, front cover">
+          </button>
+          <button class="mini-btn next" id="miniNext" aria-label="Next page">&#8250;</button>
+          <span class="mini-count" id="miniCount">1 / 4</span>
+        </div>
+        <p class="caption"><a href="https://pepperdine-graphic.com/pepperdine-graphic-print-10-09-2026/" target="_blank" rel="noopener">Print 10.09.2026</a></p>
+      </div>
+      <div>
+        <div class="mini" id="mini2">
+          <button class="mini-btn prev" id="mini2Prev" aria-label="Previous page">&#8249;</button>
+          <button class="mini-open" id="mini2Open" aria-label="View full page">
+            <img id="mini2Img" src="sep-1.jpg" alt="September 18, 2026 issue, front cover">
+          </button>
+          <button class="mini-btn next" id="mini2Next" aria-label="Next page">&#8250;</button>
+          <span class="mini-count" id="mini2Count">1 / 3</span>
+        </div>
+        <p class="caption"><a href="https://pepperdine-graphic.com/pepperdine-graphic-print-9-18-2026/" target="_blank" rel="noopener">Print 09.18.2026</a></p>
+      </div>
+      <div>
+        <div class="mini" id="mini3">
+          <button class="mini-btn prev" id="mini3Prev" aria-label="Previous page">&#8249;</button>
+          <button class="mini-open" id="mini3Open" aria-label="View full page">
+            <img id="mini3Img" src="aug-1.jpg" alt="August 2026 issue, front cover">
+          </button>
+          <button class="mini-btn next" id="mini3Next" aria-label="Next page">&#8250;</button>
+          <span class="mini-count" id="mini3Count">1 / 5</span>
+        </div>
+        <p class="caption"><a href="https://pepperdine-graphic.com/pepperdine-graphic-print-7-24-2026/" target="_blank" rel="noopener">Print 08.24.2026</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Magazine.</h2>
+    <p class="intro">As Lead Designer for Pepperdine Graphic Media, I hold creative direction into our magazine editions.</p>
+    <div class="mag-grid">
+    <div class="mag-row">
+      <div class="mini mag single" id="mag2">
+        <button class="mini-btn prev" id="mag2Prev" aria-label="Previous page">&#8249;</button>
+        <button class="mini-open" id="mag2Open" aria-label="View full page">
+          <div class="pair" id="mag2Pair"></div>
+        </button>
+        <button class="mini-btn next" id="mag2Next" aria-label="Next page">&#8250;</button>
+        <span class="mini-count" id="mag2Count">1 / 15</span>
+      </div>
+      <p class="caption">Special Edition Magazine - Fall 2026</p>
+    </div>
+    <div class="mag-row">
+      <div class="mini mag" id="mag">
+        <button class="mini-btn prev" id="magPrev" aria-label="Previous page">&#8249;</button>
+        <button class="mini-open" id="magOpen" aria-label="View full page">
+          <img id="magImg" src="mag-1.jpg" alt="Currents magazine, Spring 2026 cover">
+        </button>
+        <button class="mini-btn next" id="magNext" aria-label="Next page">&#8250;</button>
+        <span class="mini-count" id="magCount">1 / 8</span>
+      </div>
+      <p class="caption"><a href="https://pepperdine-graphic.com/currents-spring-2026/" target="_blank" rel="noopener">Currents Magazine · Spring 2026</a></p>
+    </div>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Full page view">
+  <button class="lb-close" id="lbClose" aria-label="Close full page">&times;</button>
+  <img id="lbImg" src="" alt="">
+  <img id="lbImg2" src="" alt="" hidden>
+</div>
+
+<script>
+  const issuePages = [
+    { src: 'oct-1.jpg', alt: 'October 9, 2026 issue, front cover' },
+    { src: 'oct-2.jpg', alt: 'October 9, 2026 issue, page A4' },
+    { src: 'oct-3.jpg', alt: 'October 9, 2026 issue, page B3' },
+    { src: 'oct-4.jpg', alt: 'October 9, 2026 issue, page B5' }
+  ];
+  let idx = 0;
+  const miniImg = document.getElementById('miniImg');
+  const miniCount = document.getElementById('miniCount');
+  const miniPrev = document.getElementById('miniPrev');
+  const miniNext = document.getElementById('miniNext');
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbImg2 = document.getElementById('lbImg2');
+
+  function showPage(i) {
+    idx = i;
+    miniImg.src = issuePages[idx].src;
+    miniImg.alt = issuePages[idx].alt;
+    miniCount.textContent = (idx + 1) + ' / ' + issuePages.length;
+    miniPrev.disabled = idx === 0;
+    miniNext.disabled = idx === issuePages.length - 1;
+  }
+  function openFull() {
+    lbImg.src = issuePages[idx].src;
+    lbImg.alt = issuePages[idx].alt;
+    lightbox.hidden = false;
+    document.getElementById('lbClose').focus();
+  }
+  function closeFull() { lightbox.hidden = true; lbImg2.hidden = true; lightbox.classList.remove("pairmode"); }
+
+  miniPrev.addEventListener('click', () => { if (idx > 0) showPage(idx - 1); });
+  miniNext.addEventListener('click', () => { if (idx < issuePages.length - 1) showPage(idx + 1); });
+  document.getElementById('miniOpen').addEventListener('click', openFull);
+  document.getElementById('lbClose').addEventListener('click', closeFull);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeFull(); });
+  document.addEventListener('keydown', e => {
+    if (!lightbox.hidden) { if (e.key === 'Escape') closeFull(); return; }
+  });
+
+  showPage(0);
+
+  // Magazine viewer: Currents, Spring 2026
+  (function () {
+    const pages = [
+      { src: 'mag-1.jpg', alt: 'Currents magazine, Spring 2026 cover' },
+      { src: 'mag-2.jpg', alt: 'Currents magazine, pages 17 and 18: Seeking Home' },
+      { src: 'mag-3.jpg', alt: 'Currents magazine, pages 19 and 20' },
+      { src: 'mag-4.jpg', alt: 'Currents magazine, pages 21 and 22: A World Within Pepperdine' },
+      { src: 'mag-5.jpg', alt: 'Currents magazine, pages 23 and 24' },
+      { src: 'mag-6.jpg', alt: 'Currents magazine, pages 25 and 26: A Recipe for Connection' },
+      { src: 'mag-7.jpg', alt: 'Currents magazine, pages 27 and 28: Home on the Road' },
+      { src: 'mag-8.jpg', alt: 'Currents magazine, pages 29 and 30' }
+    ];
+    let i = 0;
+    const img = document.getElementById('magImg');
+    const count = document.getElementById('magCount');
+    const prev = document.getElementById('magPrev');
+    const next = document.getElementById('magNext');
+    function show(n) {
+      i = n;
+      img.src = pages[i].src;
+      img.alt = pages[i].alt;
+      count.textContent = (i + 1) + ' / ' + pages.length;
+      prev.disabled = i === 0;
+      next.disabled = i === pages.length - 1;
+    }
+    prev.addEventListener('click', () => { if (i > 0) show(i - 1); });
+    next.addEventListener('click', () => { if (i < pages.length - 1) show(i + 1); });
+    document.getElementById('magOpen').addEventListener('click', () => {
+      lbImg.src = pages[i].src;
+      lbImg.alt = pages[i].alt;
+      lightbox.hidden = false;
+      document.getElementById('lbClose').focus();
+    });
+    show(0);
+  })();
+
+  // Magazine viewer: 25 pages shown as spreads, with page 1, page 2, page 5, page 24 and page 25 (the back cover) on their own
+  (function () {
+    const names = ['FRONT COVER', 'LTT EDITOR', 'REVIVAL THROUGH RECOVERY 1', 'REVIVAL THROUGH RECOVERY 2', 'GRIEF 1', 'GRIEF 2', 'GRIEF 3', 'ADDICTION 1', 'ADDICTION 2', 'ADDICTION 3', 'ADDICTION 4', 'HOME 1', 'HOME 2', 'REVIVAL THROUGH REDISCOVERY 1', 'REVIVAL THROUGH REDISCOVERY 2', 'PASSION 1', 'PASSION 2', 'PASSION 3', 'REVIVAL REDISCOVERY', 'ISSUE', 'INJUSTICE 1', 'INJUSTICE 2', 'INJUSTICE 3', 'INJUSTICE 4', 'BACK COVER'];
+    const page = k => ({ src: 'iss-' + String(k + 1).padStart(2, '0') + '.jpg', alt: 'Magazine page: ' + names[k] });
+    // Slides: pages 1, 2 and 5 alone, 3-4 and 6-23 in pairs, page 24 and the back cover (25) alone
+    const slides = [[0], [1], [2, 3], [4]];
+    for (let k = 5; k < 22; k += 2) slides.push([k, k + 1]);
+    slides.push([23], [24]);
+    let i = 0;
+    const pair = document.getElementById('mag2Pair');
+    const count = document.getElementById('mag2Count');
+    const prev = document.getElementById('mag2Prev');
+    const next = document.getElementById('mag2Next');
+    function show(n) {
+      i = n;
+      pair.replaceChildren(...slides[i].map(k => {
+        const img = document.createElement('img');
+        const p = page(k);
+        img.src = p.src; img.alt = p.alt;
+        return img;
+      }));
+      count.textContent = (i + 1) + ' / ' + slides.length;
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    }
+    prev.addEventListener('click', () => { if (i > 0) show(i - 1); });
+    next.addEventListener('click', () => { if (i < slides.length - 1) show(i + 1); });
+    document.getElementById('mag2Open').addEventListener('click', () => {
+      const ids = slides[i];
+      const a = page(ids[0]);
+      lbImg.src = a.src; lbImg.alt = a.alt;
+      if (ids.length === 2) {
+        const b = page(ids[1]);
+        lbImg2.src = b.src; lbImg2.alt = b.alt; lbImg2.hidden = false;
+        lightbox.classList.add('pairmode');
+      } else {
+        lbImg2.hidden = true;
+        lightbox.classList.remove('pairmode');
+      }
+      lightbox.hidden = false;
+      document.getElementById('lbClose').focus();
+    });
+    show(0);
+  })();
+
+  // Third viewer: August 2026 issue
+  (function () {
+    const pages = [
+      { src: 'aug-1.jpg', alt: 'August 2026 issue, front cover' },
+      { src: 'aug-2.jpg', alt: 'August 2026 issue, page A3' },
+      { src: 'aug-3.jpg', alt: 'August 2026 issue, page A4' },
+      { src: 'aug-4.jpg', alt: 'August 2026 issue, page A6' },
+      { src: 'aug-5.jpg', alt: 'August 2026 issue, page B5' }
+    ];
+    let i = 0;
+    const img = document.getElementById('mini3Img');
+    const count = document.getElementById('mini3Count');
+    const prev = document.getElementById('mini3Prev');
+    const next = document.getElementById('mini3Next');
+    function show(n) {
+      i = n;
+      img.src = pages[i].src;
+      img.alt = pages[i].alt;
+      count.textContent = (i + 1) + ' / ' + pages.length;
+      prev.disabled = i === 0;
+      next.disabled = i === pages.length - 1;
+    }
+    prev.addEventListener('click', () => { if (i > 0) show(i - 1); });
+    next.addEventListener('click', () => { if (i < pages.length - 1) show(i + 1); });
+    document.getElementById('mini3Open').addEventListener('click', () => {
+      lbImg.src = pages[i].src;
+      lbImg.alt = pages[i].alt;
+      lightbox.hidden = false;
+      document.getElementById('lbClose').focus();
+    });
+    show(0);
+  })();
+
+  // Second viewer: September 18, 2026 issue
+  (function () {
+    const pages = [
+      { src: 'sep-1.jpg', alt: 'September 18, 2026 issue, front cover' },
+      { src: 'sep-2.jpg', alt: 'September 18, 2026 issue, page A7' },
+      { src: 'sep-3.jpg', alt: 'September 18, 2026 issue, page B7' }
+    ];
+    let i = 0;
+    const img = document.getElementById('mini2Img');
+    const count = document.getElementById('mini2Count');
+    const prev = document.getElementById('mini2Prev');
+    const next = document.getElementById('mini2Next');
+    function show(n) {
+      i = n;
+      img.src = pages[i].src;
+      img.alt = pages[i].alt;
+      count.textContent = (i + 1) + ' / ' + pages.length;
+      prev.disabled = i === 0;
+      next.disabled = i === pages.length - 1;
+    }
+    prev.addEventListener('click', () => { if (i > 0) show(i - 1); });
+    next.addEventListener('click', () => { if (i < pages.length - 1) show(i + 1); });
+    document.getElementById('mini2Open').addEventListener('click', () => {
+      lbImg.src = pages[i].src;
+      lbImg.alt = pages[i].alt;
+      lightbox.hidden = false;
+      document.getElementById('lbClose').focus();
+    });
+    show(0);
+  })();
+</script>
+
+</body>
+</html>
