@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Broadcast | Christine's Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #231f20;
+    --chalk: #f2efe9;
+    --muted: #b8b0ab;
+    --rule: #3c3638;
+    --accent: #d8c9a8;
+    --serif: 'Libre Caslon Text', 'Adobe Caslon Pro', 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--serif); background: var(--ink); color: var(--chalk); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  /* ---------- Navigation (same bar as the other pages) ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--ink);
+    height: 76px;
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(28px, 8.6vw, 124px);
+    padding: 0 24px;
+  }
+  nav a { color: #fff; text-decoration: none; font-size: clamp(14px, 1.65vw, 26px); letter-spacing: 0.01em; }
+  nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+  nav a:hover, nav a:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
+
+  /* ---------- Broadcast page ---------- */
+  .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 76px);
+  }
+  .anchor {
+    position: relative;
+    background: #000;
+    overflow: hidden;
+  }
+  .anchor img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    display: block;
+  }
+  .frame { display: contents; }
+  .caption {
+    position: absolute; left: 3vw; bottom: 3vw; right: 3vw;
+    font-size: clamp(14px, 1.3vw, 20px);
+    line-height: 1.3;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  }
+
+  .reel {
+    padding: 4vw 3.4vw 4vw 3.6vw;
+    display: flex; flex-direction: column;
+  }
+  h1 {
+    font-weight: 400;
+    font-size: clamp(44px, 4.6vw, 72px);
+    line-height: 1.1;
+    margin-bottom: 3.4vw;
+  }
+  .clip {
+    width: 100%; aspect-ratio: 16 / 9;
+    background: linear-gradient(to right, #f5f5f5 0%, #c9c9c9 55%, #2a2526 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: #3a3436; font-size: 15px; letter-spacing: 0.04em;
+    margin-bottom: 2.6vw;
+  }
+  .clip:last-child { margin-bottom: 0; }
+  .clip-link { position: relative; display: block; padding: 0; background: #000; overflow: hidden; text-decoration: none; }
+  .clip-link img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.2s ease, transform 0.3s ease; }
+  .clip-link:hover img, .clip-link:focus-visible img { opacity: 0.8; transform: scale(1.03); }
+  .clip-link:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .play {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 84px; height: 84px; border-radius: 50%;
+    background: rgba(0,0,0,0.6); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; padding-left: 6px; pointer-events: none;
+  }
+
+  @media (max-width: 900px) {
+    nav { height: auto; flex-wrap: wrap; padding: 14px 12px; gap: 6px 22px; }
+    .wrap { grid-template-columns: 1fr; min-height: 0; }
+    .anchor { height: 70vh; }
+    .reel { padding: 8vw 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Primary">
+  <a href="index.html">Home</a>
+  <a href="about.html">About Me</a>
+  <a href="writing.html">Writing</a>
+  <a href="broadcast.html" aria-current="page">Broadcast</a>
+  <a href="design.html">Design</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="wrap">
+  <figure class="anchor">
+    <img src="newsroom.jpg" alt="Christine Park and a co-anchor seated at the Good Day LA news desk">
+    <figcaption class="caption">When my journalism class toured the Fox11 news station!</figcaption>
+  </figure>
+
+  <section class="reel">
+    <h1>Broadcast Reporting.</h1>
+    <a class="clip clip-link" href="https://www.youtube.com/watch?v=HDAZ4YafQyA" target="_blank" rel="noopener">
+      <img src="video-thumb.jpg" alt="Watch the Fox11 newsroom video on YouTube">
+      <span class="play" aria-hidden="true">&#9654;</span>
+    </a>
+    <a class="clip clip-link" href="https://www.youtube.com/watch?v=U9Syf9TfAPc" target="_blank" rel="noopener">
+      <img src="video-thumb-2.jpg" alt="Watch the second Fox11 video on YouTube">
+      <span class="play" aria-hidden="true">&#9654;</span>
+    </a>
+  </section>
+</div>
+
+</body>
+</html>
