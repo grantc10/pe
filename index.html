@@ -64,6 +64,16 @@
     line-height: 1.1; text-align: right;
   }
 
+  /* ---------- Typing effect for the tagline ---------- */
+  #typed { white-space: pre-line; }
+  .tagline .caret {
+    display: inline-block; width: 0.05em; height: 0.95em;
+    margin-left: 0.04em; vertical-align: -0.1em;
+    background: currentColor;
+    animation: caret-blink 1s steps(1) infinite;
+  }
+  @keyframes caret-blink { 50% { opacity: 0; } }
+
   /* ---------- Small screens ---------- */
   @media (max-width: 760px) {
     nav { height: auto; flex-wrap: wrap; padding: 14px 12px; gap: 6px 22px; }
@@ -78,8 +88,9 @@
 <body>
 
 <nav aria-label="Primary">
-  <a href="#about">About Me</a>
-  <a href="#writing">Writing</a>
+  <a href="index.html" aria-current="page">Home</a>
+  <a href="about.html">About Me</a>
+  <a href="writing.html">Writing</a>
   <a href="#broadcast">Broadcast</a>
   <a href="#design">Design</a>
   <a href="#contact">Contact</a>
@@ -88,8 +99,27 @@
 <header class="hero" role="img" aria-label="Grant standing in front of a stone chapel with a staircase and flowers">
   <h1>Welcome to my</h1>
   <div class="script">portfolio.</div>
-  <p class="tagline">I’m a student journalist<br>and designer.</p>
+  <p class="tagline" aria-label="I’m a student journalist and designer."><span id="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></p>
 </header>
 
+<script>
+  (function () {
+    var text = "I’m a student journalist\nand designer.";
+    var el = document.getElementById('typed');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.textContent = text;
+      return;
+    }
+    var i = 0;
+    function type() {
+      el.textContent = text.slice(0, i);
+      i++;
+      if (i <= text.length) {
+        setTimeout(type, 70 + Math.random() * 60);
+      }
+    }
+    setTimeout(type, 600);
+  })();
+</script>
 </body>
 </html>
